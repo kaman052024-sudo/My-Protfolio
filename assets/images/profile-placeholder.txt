@@ -1,0 +1,10 @@
+AMAN KUMAR PORTFOLIO — PROFILE PHOTOGRAPH
+=========================================
+
+Your portrait photo is already included as:
+  assets/images/profile.jpg
+
+How to update or replace it later:
+1. Save your new portrait photo in this folder with the exact same name:
+   assets/images/profile.jpg
+2. Refresh your browser / Live Server — both the Hero portrait and the 3D Ability Card will update automatically.

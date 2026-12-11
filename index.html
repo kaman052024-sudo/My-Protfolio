@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aman Kumar — Developer | B.Tech CSE Student | Freelancer | Photographer | Video Editor based in India." />
+  <title>Aman Kumar — Developer, Creative Freelancer, Photographer &amp; Video Editor</title>
+
+  <!-- Inline SVG favicon (replace with assets/icons/favicon.svg anytime) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231A1818'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23E8E4E0' font-family='sans-serif' font-size='26' font-weight='700'%3EAK%3C/text%3E%3C/svg%3E" />
+
+  <!-- Reference Font: Onest + Monospace fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <!-- ================= A. OPENING / LOADING EXPERIENCE ================= -->
+  <div class="loader" id="pageLoader" role="status" aria-label="Loading portfolio">
+    <div class="loader__glow" aria-hidden="true"></div>
+
+    <div class="loader__top">
+      <span class="loader__brand"><strong>Aman Kumar</strong> &middot; Portfolio</span>
+      <span class="loader__caps">Web &middot; App &middot; UI/UX &middot; Graphic &middot; Photo</span>
+    </div>
+
+    <div class="loader__stack" aria-hidden="true">
+      <div class="loader__pill" style="--stack-i:0;--stack-color:#22304a"><span>Aman Kumar</span></div>
+      <div class="loader__pill" style="--stack-i:1;--stack-color:#4a3540"><span>Web Development</span></div>
+      <div class="loader__pill" style="--stack-i:2;--stack-color:#7a8670"><span>App Development</span></div>
+      <div class="loader__pill" style="--stack-i:3;--stack-color:#a4552c"><span>UI/UX &amp; Graphic Design</span></div>
+      <div class="loader__pill" style="--stack-i:4;--stack-color:#2c2927"><span>Photography &amp; Video</span></div>
+    </div>
+
+    <div class="loader__bottom">
+      <div class="loader__count-wrap">
+        <span class="loader__label">OPENING UP THE WORK</span>
+        <span class="loader__count" id="loaderCount">000</span>
+      </div>
+      <div class="loader__track" aria-hidden="true">
+        <div class="loader__bar" id="loaderBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= B. HEADER & NAVIGATION ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="shell header-inner">
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#home" class="nav-item active" data-nav="home">Home</a>
+        <button type="button" class="nav-item" data-open-door="web">Web Development</button>
+        <button type="button" class="nav-item" data-open-door="app">App Development</button>
+        <button type="button" class="nav-item" data-open-door="uiux">UI/UX Design</button>
+        <button type="button" class="nav-item" data-open-door="graphic">Graphic Design</button>
+        <a href="#story" class="nav-item" data-nav="story">My Story</a>
+        <a href="#contact" class="nav-item" data-nav="contact">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navOverlay"
+      >
+        <span class="menu-toggle__dots" aria-hidden="true"><i></i><i></i></span>
+        <span class="menu-toggle__label">Menu</span>
+      </button>
+
+      <div class="header-right">
+        <div class="time-pill" aria-label="Local time in India">
+          <span class="time-pill__tag">Local time</span>
+          <span class="time-pill__clock" id="headerClock">--:--</span>
+          <span class="time-pill__sep">&middot;</span>
+          <span class="time-pill__date" id="headerDate">--</span>
+        </div>
+
+        <!-- Iconic Hanging Pull-Cord Theme Switch -->
+        <button
+          type="button"
+          class="pull-cord"
+          id="pullCord"
+          aria-label="Pull cord to switch between light and dark mode"
+          title="Pull to toggle light / dark mode"
+        >
+          <span class="pull-cord__rope" aria-hidden="true"></span>
+          <span class="pull-cord__bead" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Screen / Expanded Navigation Overlay -->
+  <div class="nav-overlay" id="navOverlay" role="dialog" aria-modal="true" aria-label="Site navigation menu" hidden>
+    <div class="nav-overlay__backdrop" data-close-menu></div>
+    <div class="nav-overlay__panel">
+      <div class="nav-overlay__top">
+        <span class="eyebrow">Navigate</span>
+        <button type="button" class="x-btn" id="menuCloseBtn" aria-label="Close navigation menu">&#10005;</button>
+      </div>
+
+      <div class="nav-overlay__grid">
+        <div class="nav-overlay__col">
+          <p class="nav-overlay__heading">Main</p>
+          <ul class="nav-overlay__list">
+            <li><a href="#home" class="nav-overlay__link" data-menu-link>Home</a></li>
+            <li><a href="#doors" class="nav-overlay__link" data-menu-link>My Work (Doors)</a></li>
+            <li><a href="#story" class="nav-overlay__link" data-menu-link>My Story</a></li>
+            <li><button type="button" class="nav-overlay__link" id="menuAbilityBtn">My Ability Card</button></li>
+            <li><a href="#contact" class="nav-overlay__link" data-menu-link>Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-overlay__col">
+          <p class="nav-overlay__heading">Disciplines</p>
+          <ul class="nav-overlay__list nav-overlay__list--sm">
+            <li><button type="button" class="nav-overlay__door" data-open-door="web">01 &mdash; Web Development</button></li>
+            <li><button type="button" class="nav-overlay__door" data-open-door="app">02 &mdash; App Development</button></li>
+            <li><button type="button" class="nav-overlay__door" data-open-door="uiux">03 &mdash; UI/UX Design</button></li>
+            <li><button type="button" class="nav-overlay__door" data-open-door="graphic">04 &mdash; Graphic Design</button></li>
+            <li><button type="button" class="nav-overlay__door" data-open-door="photo">05 &mdash; Photographer</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nav-overlay__foot">
+        <span>Available for work &middot; Remote-first, India</span>
+        <button type="button" class="pill pill--dark pill--arrow" id="menuHireBtn">
+          <span class="pill__in">
+            <span>Hire me</span>
+            <span class="pill__badge" aria-hidden="true">&#8594;</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main id="mainContent">
+    <!-- ================= C. HERO SECTION ================= -->
+    <section id="home" class="hero" aria-label="Introduction">
+      <div class="shell hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow rv" style="--d:80ms">Independent Freelancer</p>
+
+          <h1 class="hero__title rv" style="--d:160ms">
+            Hi, I&rsquo;m Aman.
+            <span class="hero__subline">I am a</span>
+          </h1>
+
+          <!-- Iconic Tilted Ring-Bound Flip Calendar -->
+          <div class="cal-line rv" style="--d:240ms">
+            <button
+              type="button"
+              class="cal"
+              id="heroCalendar"
+              aria-label="Skill flip calendar. Click to cycle skills."
+              title="Click to flip role"
+            >
+              <span class="cal__rings" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </span>
+              <span class="cal__body">
+                <span class="cal__stand" aria-hidden="true"></span>
+                <span class="cal__stack" aria-hidden="true"></span>
+                <span class="cal__page">
+                  <span class="cal__face">
+                    <span class="cal__word" id="calWord">Web Developer</span>
+                    <span class="cal__num" id="calNum">01 / 05</span>
+                  </span>
+                </span>
+                <span class="cal__leaf" id="calLeaf" aria-hidden="true">
+                  <span class="cal__front">
+                    <span class="cal__word" id="calLeafWord">Web Developer</span>
+                    <span class="cal__num" id="calLeafNum">01 / 05</span>
+                  </span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <p class="hero__intro rv" style="--d:320ms">
+            Hi, I&rsquo;m Aman. I am a developer, creative freelancer, photographer and video editor passionate about building digital experiences.
+          </p>
+
+          <div class="hero__actions rv" style="--d:400ms">
+            <button type="button" class="pill pill--dark pill--arrow" data-open-hire>
+              <span class="pill__in">
+                <span>Hire me</span>
+                <span class="pill__badge" aria-hidden="true">&#8594;</span>
+              </span>
+            </button>
+
+            <a href="#doors" class="pill pill--light">
+              <span class="pill__in">See my work</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Portrait Cutout / Placeholder + Ability Card Trigger -->
+        <div class="hero__figure rv" style="--d:260ms">
+          <div class="fig">
+            <!--
+              PROFILE PHOTO:
+              To swap your photo anytime, replace assets/images/profile.jpg
+            -->
+            <img src="assets/images/profile.jpg" alt="Portrait of Aman Kumar" class="fig__img" />
+
+            <button type="button" class="fig__card" id="openAbilityCardBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+                <path d="M8 10h8M8 14h5"></path>
+              </svg>
+              <span>My ability card</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Status Hairline Bar -->
+      <div class="hero__bar">
+        <div class="shell hero__bar-inner">
+          <span>AVAILABLE FOR WORK</span>
+          <span>REMOTE-FIRST, INDIA</span>
+          <a href="#doors" class="hero__scroll">SCROLL TO EXPLORE &#8595;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= D. INTERACTIVE SKILLS / DOOR SECTION ================= -->
+    <section id="doors" class="doors-section" aria-labelledby="doorsHeading">
+      <div class="shell doors-head">
+        <p class="eyebrow rv">My work, one door per skill</p>
+        <h2 class="doors-head__title rv" id="doorsHeading">Magic happens behind the doors</h2>
+      </div>
+
+      <div class="doors-stage" id="doorsStage">
+        <!-- Mobile / Horizontal Swipe Controls -->
+        <div class="doors-controls">
+          <button type="button" class="doors-nav-btn" id="doorsPrevBtn" aria-label="Scroll doors left">&#8592;</button>
+          <span class="doors-swipe-hint">Hover, swipe or tap a door to enter</span>
+          <button type="button" class="doors-nav-btn" id="doorsNextBtn" aria-label="Scroll doors right">&#8594;</button>
+        </div>
+
+        <div class="doors" id="doorsWall" tabindex="0" aria-label="Interactive skill doors wall">
+          <div class="doors__wall-track" id="doorsTrack">
+            <!-- Door 1: Web Developer -->
+            <div class="unit" style="--i:0;--door:#22304a;--door-dk:#1c2840;--dinfo-accent:#22304a" data-door-id="web">
+              <button type="button" class="doorway" aria-label="Open the Web Developer door">
+                <span class="doorway__arch">
+                  <span class="doorway__leaf">
+                    <span class="doorway__reeding" aria-hidden="true"></span>
+                    <span class="doorway__plaque">WEB<br>DEVELOPER</span>
+                    <span class="doorway__handle" aria-hidden="true"></span>
+                    <span class="doorway__keyhole" aria-hidden="true"></span>
+                    <span class="doorway__enter">Click to enter</span>
+                  </span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Door 2: App Developer -->
+            <div class="unit" style="--i:1;--door:#4a3540;--door-dk:#3f2d37;--dinfo-accent:#4a3540" data-door-id="app">
+              <button type="button" class="doorway" aria-label="Open the App Developer door">
+                <span class="doorway__arch">
+                  <span class="doorway__leaf">
+                    <span class="doorway__reeding" aria-hidden="true"></span>
+                    <span class="doorway__plaque">APP<br>DEVELOPER</span>
+                    <span class="doorway__handle" aria-hidden="true"></span>
+                    <span class="doorway__keyhole" aria-hidden="true"></span>
+                    <span class="doorway__enter">Click to enter</span>
+                  </span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Door 3: UI/UX Designer -->
+            <div class="unit" style="--i:2;--door:#7a8670;--door-dk:#66705d;--dinfo-accent:#5d6854" data-door-id="uiux">
+              <button type="button" class="doorway" aria-label="Open the UI/UX Designer door">
+                <span class="doorway__arch">
+                  <span class="doorway__leaf">
+                    <span class="doorway__reeding" aria-hidden="true"></span>
+                    <span class="doorway__plaque">UI/UX<br>DESIGNER</span>
+                    <span class="doorway__handle" aria-hidden="true"></span>
+                    <span class="doorway__keyhole" aria-hidden="true"></span>
+                    <span class="doorway__enter">Click to enter</span>
+                  </span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Door 4: Graphic Designer -->
+            <div class="unit" style="--i:3;--door:#a4552c;--door-dk:#8c4826;--dinfo-accent:#a4552c" data-door-id="graphic">
+              <button type="button" class="doorway" aria-label="Open the Graphic Designer door">
+                <span class="doorway__arch">
+                  <span class="doorway__leaf">
+                    <span class="doorway__reeding" aria-hidden="true"></span>
+                    <span class="doorway__plaque">GRAPHIC<br>DESIGNER</span>
+                    <span class="doorway__handle" aria-hidden="true"></span>
+                    <span class="doorway__keyhole" aria-hidden="true"></span>
+                    <span class="doorway__enter">Click to enter</span>
+                  </span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Door 5: Photographer -->
+            <div class="unit" style="--i:4;--door:#2f2c2a;--door-dk:#211f1d;--dinfo-accent:#4e4743" data-door-id="photo">
+              <button type="button" class="doorway" aria-label="Open the Photographer door">
+                <span class="doorway__arch">
+                  <span class="doorway__leaf">
+                    <span class="doorway__reeding" aria-hidden="true"></span>
+                    <span class="doorway__plaque">PHOTOGRAPHER<br>&amp; VIDEO</span>
+                    <span class="doorway__handle" aria-hidden="true"></span>
+                    <span class="doorway__keyhole" aria-hidden="true"></span>
+                    <span class="doorway__enter">Click to enter</span>
+                  </span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Wall Info Overlay (shows beside the focused/hovered door) -->
+          <div class="dinfo" id="doorInfoPanel" aria-hidden="true">
+            <h3 class="dinfo__h" id="dinfoTitle">Web Development</h3>
+            <p class="dinfo__t" id="dinfoTag">INTERFACES, CONCEPTS &amp; CAMPUS PLATFORMS</p>
+            <ul class="dinfo__p" id="dinfoPoints"></ul>
+          </div>
+        </div>
+        <div class="doors-baseboard" aria-hidden="true"></div>
+      </div>
+
+      <!-- Featured Concepts Strip (Quick access & overview for Aman's 4 core projects) -->
+      <div class="shell concepts-strip">
+        <div class="concepts-strip__head">
+          <span class="eyebrow">Selected Projects Behind the Doors</span>
+          <span class="concepts-strip__hint">Tap any project to open its discipline room</span>
+        </div>
+        <div class="concepts-grid" id="conceptsGrid">
+          <!-- Populated cleanly by script.js from PORTFOLIO_CONFIG.projects -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= E. MY STORY — INTERACTIVE TIMELINE ================= -->
+    <section id="story" class="story" aria-labelledby="storyTitle">
+      <div class="story__amb" aria-hidden="true"><i></i></div>
+
+      <div class="shell story__stage">
+        <!-- Sticky Left Clock & Odometer Column -->
+        <div class="story__clock">
+          <svg class="story__dial" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+            <circle cx="250" cy="250" r="225" stroke="currentColor" stroke-opacity="0.09" stroke-dasharray="4 10"/>
+            <circle cx="250" cy="250" r="175" stroke="currentColor" stroke-opacity="0.08"/>
+            <circle cx="250" cy="250" r="120" stroke="currentColor" stroke-opacity="0.06" stroke-dasharray="2 8"/>
+            <line x1="250" y1="15" x2="250" y2="42" stroke="currentColor" stroke-opacity="0.18"/>
+            <line x1="250" y1="458" x2="250" y2="485" stroke="currentColor" stroke-opacity="0.18"/>
+            <line x1="15" y1="250" x2="42" y2="250" stroke="currentColor" stroke-opacity="0.18"/>
+            <line x1="458" y1="250" x2="485" y2="250" stroke="currentColor" stroke-opacity="0.18"/>
+          </svg>
+
+          <p class="eyebrow">My story</p>
+          <h2 class="story__h" id="storyTitle">Let&rsquo;s go back in time.</h2>
+
+          <div class="story__yr" id="storyYear" aria-live="polite">
+            <span class="dg"><span class="dg__c" style="--d:2"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span>
+            <span class="dg"><span class="dg__c" style="--d:0"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span>
+            <span class="dg"><span class="dg__c" style="--d:2"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span>
+            <span class="dg"><span class="dg__c" style="--d:6"><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span>
+          </div>
+
+          <p class="story__date" id="storyActiveDate">PRESENT &mdash; INDIA</p>
+
+          <div class="story__meter">
+            <span class="story__rewind" aria-hidden="true">&#8634;</span>
+            <span class="story__counter" id="storyCounter">01 / 03</span>
+            <span class="story__bar"><i id="storyBarFill"></i></span>
+          </div>
+
+          <div class="story__nav">
+            <button type="button" class="story-nav-btn" id="storyPrevBtn" aria-label="Previous story entry">&#8592; Previous</button>
+            <button type="button" class="story-nav-btn" id="storyNextBtn" aria-label="Next story entry">Next &#8594;</button>
+          </div>
+        </div>
+
+        <!-- Right Chronological Chapters -->
+        <div class="story__rail" id="storyRail">
+          <div class="story__line" aria-hidden="true">
+            <span class="story__dot" id="storyDot"></span>
+          </div>
+          <!-- Timeline entries rendered cleanly from PORTFOLIO_CONFIG.timeline in script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= G. CONTACT / HIRE ME + H. FOOTER ================= -->
+    <footer id="contact" class="site-footer" aria-labelledby="contactHeading">
+      <div class="shell">
+        <div class="footer-cta">
+          <p class="eyebrow eyebrow--green rv">AVAILABLE FOR NEW WORK</p>
+          <h2 class="footer-cta__title rv" id="contactHeading">
+            Need something built?
+            <span>Let&rsquo;s make it happen.</span>
+          </h2>
+          <p class="footer-cta__sub rv">
+            I&rsquo;m available for freelance opportunities, creative projects and collaborations.
+          </p>
+
+          <div class="footer-cta__actions rv">
+            <button type="button" class="pill pill--inv pill--arrow" data-open-hire>
+              <span class="pill__in">
+                <span>Hire me</span>
+                <span class="pill__badge" aria-hidden="true">&#8594;</span>
+              </span>
+            </button>
+            <a href="#doors" class="pill pill--outline-inv">
+              <span class="pill__in">See my work</span>
+            </a>
+          </div>
+        </div>
+
+        <hr class="footer-divider" />
+
+        <div class="footer-cols">
+          <div class="footer-col footer-col--work">
+            <h3>Work</h3>
+            <ul class="footer-links-2col">
+              <li><button type="button" data-open-door="web">Web Development</button></li>
+              <li><button type="button" data-open-door="app">App Development</button></li>
+              <li><button type="button" data-open-door="uiux">UI/UX Design</button></li>
+              <li><button type="button" data-open-door="graphic">Graphic Design</button></li>
+              <li><button type="button" data-open-door="photo">Photography</button></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Navigate</h3>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#story">My story</a></li>
+              <li><button type="button" data-open-hire>Contact</button></li>
+              <li><button type="button" id="footerAbilityBtn">Ability card</button></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Status</h3>
+            <ul>
+              <li>Available for work</li>
+              <li>Remote-first, worldwide</li>
+              <li>Local time &middot; <span id="footerClock">--:--</span></li>
+              <li class="footer-socials" id="footerSocials">
+                <!-- Editable social placeholders populated from PORTFOLIO_CONFIG -->
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 Aman Kumar. Designed and built for Aman Kumar.</p>
+          <p class="footer-note">B.Tech CSE (First Year) &middot; India</p>
+          <button type="button" class="footer-top-link" id="footerTopBtn">Back to top &#8593;</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating Circular Back-to-Top Button -->
+  <button type="button" class="float-top" id="floatTopBtn" aria-label="Back to top">
+    <svg viewBox="0 0 44 44" class="float-top__ring" aria-hidden="true">
+      <circle cx="22" cy="22" r="20" class="float-top__track"></circle>
+      <circle cx="22" cy="22" r="20" class="float-top__progress" id="floatTopArc"></circle>
+    </svg>
+    <span aria-hidden="true">&#8593;</span>
+  </button>
+
+  <!-- ================= INSIDE-THE-DOOR WORK ROOM VIEW ================= -->
+  <div class="door-room" id="doorRoom" role="dialog" aria-modal="true" aria-labelledby="roomTitle" hidden>
+    <div class="door-room__flash" id="doorRoomFlash" aria-hidden="true"></div>
+    <div class="door-room__body" id="doorRoomBody">
+      <div class="shell door-room__inner">
+        <div class="door-room__top">
+          <button type="button" class="back-doors-btn" id="backToDoorsBtn">&#8592; Back to the doors</button>
+          <button type="button" class="pill pill--dark pill--arrow" id="roomHireBtn">
+            <span class="pill__in">
+              <span>Hire me for this</span>
+              <span class="pill__badge" aria-hidden="true">&#8594;</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="door-room__header">
+          <p class="eyebrow" id="roomEyebrow">Discipline</p>
+          <h2 class="door-room__title" id="roomTitle">Web Development</h2>
+          <p class="door-room__desc" id="roomDesc"></p>
+        </div>
+
+        <div class="door-room__projects" id="roomProjects"></div>
+
+        <div class="door-room__switch">
+          <span>Explore another door:</span>
+          <div class="door-room__pills" id="roomSwitcher"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= F. INTERACTIVE 3D ABILITY CARD LAYER ================= -->
+  <div class="holo" id="abilityOverlay" role="dialog" aria-modal="true" aria-label="Aman Kumar's 3D ability card" hidden>
+    <button type="button" class="holo__close" id="abilityCloseBtn" aria-label="Close ability card">&#10005;</button>
+
+    <div class="holo__loader" id="abilityLoader">
+      <span class="holo__spinner" aria-hidden="true"></span>
+      <span>Rendering Ability Card&hellip;</span>
+    </div>
+
+    <div class="holo__stage" id="abilityStage">
+      <div class="hc" id="abilityCard" tabindex="0" role="button" aria-label="3D Ability Card. Move pointer or drag to tilt, click or tap to flip.">
+        <div class="hc__inner" id="abilityCardInner">
+          <!-- CARD FRONT -->
+          <div class="hc__face hc__front">
+            <div class="hc__foil" aria-hidden="true"></div>
+            <div class="hc__sheen" aria-hidden="true"></div>
+            <div class="hc__glare" aria-hidden="true"></div>
+            <div class="hc__rim" aria-hidden="true"></div>
+
+            <div class="hc__content">
+              <div class="hc__head">
+                <span class="hc__edition">AMAN KUMAR // EDITION 2026</span>
+                <span class="hc__tag">IND &middot; CSE</span>
+              </div>
+
+              <div class="hc__win">
+                <div class="hc__win-grid" aria-hidden="true"></div>
+                <img src="assets/images/profile.jpg" alt="Aman Kumar" class="hc__photo" />
+                <p class="hc__win-sub">B.TECH CSE &middot; FIRST YEAR</p>
+              </div>
+
+              <div class="hc__identity">
+                <h3>Aman Kumar</h3>
+                <p>Developer &middot; Freelancer &middot; Photographer &middot; Video Editor</p>
+              </div>
+
+              <div class="hc__foot">
+                <span>Tap / Click to flip</span>
+                <span>Drag to inspect &#8635;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD BACK -->
+          <div class="hc__face hc__back">
+            <div class="hc__foil" aria-hidden="true"></div>
+            <div class="hc__glare" aria-hidden="true"></div>
+            <div class="hc__rim" aria-hidden="true"></div>
+
+            <div class="hc__content">
+              <div class="hc__head">
+                <span class="hc__edition">ABILITY MATRIX</span>
+                <span class="hc__tag">6 DISCIPLINES</span>
+              </div>
+
+              <ul class="hc__skills" id="abilitySkillsList">
+                <!-- Populated from PORTFOLIO_CONFIG.abilityCardSkills in script.js -->
+              </ul>
+
+              <div class="hc__foot">
+                <span>Editable in script.js</span>
+                <span>Tap to flip back &#8634;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="holo__hint">Move pointer or drag to tilt &middot; Tap card to flip &middot; Press Esc to close</p>
+    </div>
+  </div>
+
+  <!-- ================= G. MULTI-STEP ENQUIRY / HIRE ME MODAL ================= -->
+  <div class="modal" id="hireModal" role="dialog" aria-modal="true" aria-labelledby="hireModalTitle" hidden>
+    <div class="modal__panel">
+      <button type="button" class="x-btn" id="hireCloseBtn" aria-label="Close enquiry form">&#10005;</button>
+
+      <div id="hireFormWrap">
+        <div class="mhead">
+          <p>Hire me</p>
+          <h2 id="hireModalTitle">Tell me what you need built.</h2>
+          <span class="qz__min">Five quick questions. Currency defaults to <b>INR &#8377;</b>.</span>
+        </div>
+
+        <div class="qz__top">
+          <span id="qzStepLabel">1 of 5</span>
+          <span class="qz__bar"><i id="qzProgressBar"></i></span>
+        </div>
+
+        <form class="mform" id="hireForm" novalidate>
+          <!-- Step 1: What do you need? -->
+          <fieldset class="qz" data-step="1">
+            <legend>1. What do you need?</legend>
+            <label class="qc"><input type="radio" name="need" value="Website or web app" /><span>Website or web app</span></label>
+            <label class="qc"><input type="radio" name="need" value="Mobile app / prototype" /><span>Mobile app / prototype</span></label>
+            <label class="qc"><input type="radio" name="need" value="UI/UX design for a product" /><span>UI/UX design for a product</span></label>
+            <label class="qc"><input type="radio" name="need" value="Graphic design &amp; visual branding" /><span>Graphic design &amp; visual branding</span></label>
+            <label class="qc"><input type="radio" name="need" value="Photography or video editing" /><span>Photography or video editing</span></label>
+            <label class="qc"><input type="radio" name="need" value="General collaboration / question" /><span>General collaboration / question</span></label>
+          </fieldset>
+
+          <!-- Step 2: What's your budget? -->
+          <fieldset class="qz" data-step="2" hidden>
+            <legend>2. What&rsquo;s your budget?</legend>
+            <div class="currency-switch" role="radiogroup" aria-label="Select currency">
+              <button type="button" class="currency-btn active" data-currency="INR">INR &#8377;</button>
+              <button type="button" class="currency-btn" data-currency="USD">USD $</button>
+              <button type="button" class="currency-btn" data-currency="GBP">GBP &#163;</button>
+            </div>
+            <div class="budget-options" id="budgetOptions"></div>
+          </fieldset>
+
+          <!-- Step 3: When do you want to start? -->
+          <fieldset class="qz" data-step="3" hidden>
+            <legend>3. When do you want to start?</legend>
+            <label class="qc"><input type="radio" name="timeline" value="As soon as possible" /><span>As soon as possible</span></label>
+            <label class="qc"><input type="radio" name="timeline" value="Within 2 weeks" /><span>Within 2 weeks</span></label>
+            <label class="qc"><input type="radio" name="timeline" value="Within 1 month" /><span>Within 1 month</span></label>
+            <label class="qc"><input type="radio" name="timeline" value="Flexible / Exploring ideas" /><span>Flexible / Exploring ideas</span></label>
+          </fieldset>
+
+          <!-- Step 4: Who is this for? -->
+          <fieldset class="qz" data-step="4" hidden>
+            <legend>4. Who is this for?</legend>
+            <label class="qc"><input type="radio" name="clientType" value="Personal or student project" /><span>Personal or student project</span></label>
+            <label class="qc"><input type="radio" name="clientType" value="Startup or small business" /><span>Startup or small business</span></label>
+            <label class="qc"><input type="radio" name="clientType" value="Creator, brand or studio" /><span>Creator, brand or studio</span></label>
+            <label class="qc"><input type="radio" name="clientType" value="Other" /><span>Other</span></label>
+          </fieldset>
+
+          <!-- Step 5: How can I contact you? -->
+          <fieldset class="qz" data-step="5" hidden>
+            <legend>5. How can I contact you?</legend>
+            <div class="field-group">
+              <label for="qName">Your name *</label>
+              <input type="text" id="qName" name="clientName" placeholder="e.g. Kabir Mehta" required />
+            </div>
+            <div class="field-group">
+              <label for="qEmail">Your email *</label>
+              <input type="email" id="qEmail" name="clientEmail" placeholder="you@example.com" required />
+            </div>
+            <div class="field-group">
+              <label for="qPhone">Phone / WhatsApp (optional)</label>
+              <input type="tel" id="qPhone" name="clientPhone" placeholder="+91 98XXXXXXXX" />
+            </div>
+            <div class="field-group">
+              <label for="qNotes">Tell me a little about the project *</label>
+              <textarea id="qNotes" name="clientNotes" rows="3" placeholder="Goals, references, or timeline notes..." required></textarea>
+            </div>
+          </fieldset>
+
+          <p class="qz__error" id="qzError" role="alert"></p>
+
+          <div class="qz__actions">
+            <button type="button" class="pill pill--outline" id="qzPrevBtn" hidden>
+              <span class="pill__in">&#8592; Back</span>
+            </button>
+            <span class="qz__reply-note" id="qzReplyNote">Replies within one day.</span>
+            <button type="button" class="pill pill--dark pill--arrow" id="qzNextBtn">
+              <span class="pill__in">
+                <span id="qzNextLabel">Next</span>
+                <span class="pill__badge" aria-hidden="true">&#8599;</span>
+              </span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Final Confirmation Screen -->
+      <div class="msuccess" id="hireSuccess" hidden>
+        <div class="msuccess__check" aria-hidden="true">&#10003;</div>
+        <h2>Enquiry ready to send!</h2>
+        <p class="msuccess__sub">
+          Thanks <strong id="successName">there</strong>! Your project brief has been compiled cleanly.
+        </p>
+        <div class="msuccess__summary" id="successSummary"></div>
+        <div class="msuccess__btns">
+          <a href="#" class="pill pill--dark pill--arrow" id="mailtoSendLink">
+            <span class="pill__in">
+              <span>Open in Email App</span>
+              <span class="pill__badge" aria-hidden="true">&#8594;</span>
+            </span>
+          </a>
+          <button type="button" class="pill pill--outline" id="copySummaryBtn">
+            <span class="pill__in">Copy Summary</span>
+          </button>
+        </div>
+        <button type="button" class="msuccess__reset" id="resetEnquiryBtn">Start another enquiry</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- GSAP (Graceful enhancement; falls back cleanly to CSS/JS if offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
